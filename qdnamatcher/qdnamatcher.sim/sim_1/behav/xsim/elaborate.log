@@ -1,0 +1,15 @@
+Vivado Simulator 2019.1
+Copyright 1986-1999, 2001-2019 Xilinx, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2019.1/bin/unwrapped/win64.o/xelab.exe -wto ec0585a6e6a64a94a71c9f36ed2a8e19 --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot dna_parallel_tb_behav xil_defaultlib.dna_parallel_tb xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.dna_encoder
+Compiling module xil_defaultlib.hamming_distance
+Compiling module xil_defaultlib.dna_parallel_matcher_hd
+Compiling module xil_defaultlib.dna_parallel_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot dna_parallel_tb_behav
