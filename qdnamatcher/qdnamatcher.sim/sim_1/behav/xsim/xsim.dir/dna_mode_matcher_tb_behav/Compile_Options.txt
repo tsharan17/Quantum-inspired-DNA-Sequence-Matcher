@@ -1,0 +1,1 @@
+-wto "ec0585a6e6a64a94a71c9f36ed2a8e19" --incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "unisims_ver" -L "unimacro_ver" -L "secureip" --snapshot "dna_mode_matcher_tb_behav" "xil_defaultlib.dna_mode_matcher_tb" "xil_defaultlib.glbl" -log "elaborate.log" 

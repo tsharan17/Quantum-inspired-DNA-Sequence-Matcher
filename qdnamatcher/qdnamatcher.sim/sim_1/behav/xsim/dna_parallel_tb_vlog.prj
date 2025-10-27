@@ -1,6 +1,7 @@
 # compile verilog/system verilog design source files
 verilog xil_defaultlib  \
 "../../../../qdnamatcher.srcs/sources_1/new/dna_encoder.v" \
+"../../../../qdnamatcher.srcs/sources_1/new/dna_encoder_tb.v" \
 "../../../../qdnamatcher.srcs/sources_1/new/hamming_distance.v" \
 "../../../../qdnamatcher.srcs/sources_1/new/pll_comparator.v" \
 

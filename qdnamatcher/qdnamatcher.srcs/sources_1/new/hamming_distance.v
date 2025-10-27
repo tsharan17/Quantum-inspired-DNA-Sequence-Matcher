@@ -20,19 +20,23 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
+// ===================================================
+// Hamming Distance Calculator
+// Counts differing bits between two DNA sequences
+// ===================================================
 module hamming_distance #(parameter L = 8)(
-    input  [2*L-1:0] seq1,
-    input  [2*L-1:0] seq2,
-    output reg [7:0] distance
+    input [2*L-1:0] seq1,
+    input [2*L-1:0] seq2,
+    output reg [4:0] distance
 );
     integer i;
-    reg [2*L-1:0] xor_bits;
     always @(*) begin
-        xor_bits = seq1 ^ seq2;
         distance = 0;
-        for(i=0; i<2*L; i=i+1) begin
-            distance = distance + xor_bits[i];
+        for (i = 0; i < 2*L; i = i + 1) begin
+            if (seq1[i] != seq2[i])
+                distance = distance + 1;
         end
     end
 endmodule
+
 

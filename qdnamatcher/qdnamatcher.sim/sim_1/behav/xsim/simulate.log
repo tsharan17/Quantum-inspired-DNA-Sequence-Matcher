@@ -1,26 +1,105 @@
 Vivado Simulator 2019.1
 Time resolution is 1 ps
 
-Query DNA: GGAATGCA
-Encoded Query: 1010000011100100
++=============================================================+
+|     QUANTUM DNA SEQUENCE MATCHER - FULL SCAN MODE         |
+|     Compare your DNA against ALL diseases/samples         |
++=============================================================+
 
-Mode: 00
-DB Sequence Match Flags: 0100
-Hamming Distances (Cancer, Diabetes, Malaria, COVID): 4 14 0 6
-Matched: Malaria (PfCRT)
+===============================================================
+  MODE 0: MEDICAL DIAGNOSTICS - FULL DATABASE SCAN
+===============================================================
+Input DNA Sequence:  CTAGCTGC
+Encoded Binary:      0111001001111001
+Quantum State:       0111100001110001
+---------------------------------------------------------------
 
-Mode: 01
-DB Sequence Match Flags: 0100
-Hamming Distances (Cancer, Diabetes, Malaria, COVID): 4 14 0 6
-Matched: Malaria (PfCRT)
+Scanning 20 Disease Markers...
 
-Mode: 10
-DB Sequence Match Flags: 0100
-Hamming Distances (Cancer, Diabetes, Malaria, COVID): 4 14 0 6
-Matched: Malaria (PfCRT)
+Rank                        Disease   Distance     Fidelity Match?
+-----------------------------------------------------------------------
+[ 0]         TP53 (Cancer suppressor)        8         1152     x No
+[ 1]            BRCA1 (Breast cancer)        5         1408     x No
+[ 2]            BRCA2 (Breast cancer)        6         1280     x No
+[ 3]                HBB (Sickle cell)        8          640     x No
+[ 4]           CFTR (Cystic fibrosis)        7          768     x No
+[ 5]               EGFR (Lung cancer)        1         1536    * YES
+[ 6]         KRAS (Colorectal cancer)        8          384     x No
+[ 7]           G6PD (G6PD deficiency)        6          768     x No
+[ 8]              APOE4 (Alzheimer's)        6         1152     x No
+[ 9]           MTHFR (Cardiovascular)        6         1024     x No
+[10]               F5 (Thrombophilia)        8          768     x No
+[11]                 F2 (Prothrombin)        0         1664    * YES
+[12]               TNF (Inflammation)        8         1152     x No
+[13]               ACE (Hypertension)        4         1152     x No
+[14]              ESR1 (Osteoporosis)        5         1024     x No
+[15]              VHL (Kidney cancer)        6         1152     x No
+[16]             RET (Thyroid cancer)        7         1280     x No
+[17]            MLH1 (Lynch syndrome)        6          640     x No
+[18]             SARS-CoV2 (COVID-19)        6         1280     x No
+[19]            MYH7 (Cardiomyopathy)        5          896     x No
+-----------------------------------------------------------------------
 
-Mode: 11
-DB Sequence Match Flags: 0100
-Hamming Distances (Cancer, Diabetes, Malaria, COVID): 4 14 0 6
-Matched: Malaria (PfCRT)
-$finish called at time : 80 ns : File "C:/Users/ShwethaSharan T/Desktop/ECE-Year2/LD_lab/LD CBP/qdnamatcher/qdnamatcher.srcs/sources_1/new/pll_comparator.v" Line 133
+>> BEST MATCH:
+   Disease:                          F2 (Prothrombin)
+   Hamming Distance: 0 bases different
+   Quantum Fidelity: 1664 (max: 2048)
+   Match Quality:        DETECTED *
+   Confidence:       81%
+===============================================================
+
+
+===============================================================
+  MODE 1: FORENSIC IDENTIFICATION - FULL DATABASE SCAN
+===============================================================
+Input DNA Sequence:  CAGTACAT
+Encoded Binary:      0100101100010011
+Quantum State:       0110001110011011
+---------------------------------------------------------------
+
+Scanning 4 Forensic Samples...
+
+Rank                         Sample   Distance     Fidelity Match?
+-----------------------------------------------------------------------
+[ 0]                Forensic Sample A        2         1536       x No
+[ 1]                Forensic Sample B        7          256       x No
+[ 2]                Forensic Sample C        8            0       x No
+[ 3]                Forensic Sample D        5          768       x No
+-----------------------------------------------------------------------
+
+>> BEST MATCH:
+   Sample:                          Forensic Sample A
+   Hamming Distance: 2 bases different
+   Quantum Fidelity: 1536 (max: 2048)
+   Match Quality:    NO EXACT MATCH x
+   Accuracy:         75%
+===============================================================
+
+
+
++=============================================================+
+|                 ADDITIONAL TEST CASES                     |
++=============================================================+
+
+Test 3: Unknown Medical Sequence
+Input: AAAAAAAA
+Best Match:         KRAS (Colorectal cancer) (Distance: 6, Fidelity: 1152)
+Status: NOT DETECTED
+
+Test 4: Unknown Forensic Sequence
+Input: TTTTTTTT
+Best Match:                Forensic Sample D (Distance: 5, Fidelity: 768)
+Status:    NO MATCH
+
+Test 5: Testing Exact Match (TP53)
+Input: AGGCTCCT
+Encoded: 0010100111010111
+TP53 DB: 0010100111010111
+Best Match:         TP53 (Cancer suppressor) (Distance: 0, Fidelity: 1664)
+Status:     DETECTED *
+
+
+* All Scans Complete!
+===============================================================
+
+$finish called at time : 170 ns : File "C:/Users/ShwethaSharan T/Desktop/MY PROJECTS/Quantum-based-DNA-Sequence-Matcher/qdnamatcher/qdnamatcher.srcs/sources_1/new/pll_comparator.v" Line 509
