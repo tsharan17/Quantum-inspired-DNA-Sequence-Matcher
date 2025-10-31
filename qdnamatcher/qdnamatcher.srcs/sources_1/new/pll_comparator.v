@@ -385,7 +385,7 @@ module quantum_dna_tb;
         // ========================================
         // TEST 1: MEDICAL SCAN
         // ========================================
-        dna_in = "CTAGCTGC";  // <- MODIFY THIS
+        dna_in = "ATGCTGTC";  // <- MODIFY THIS
         mode = 2'b00;
         valid_in = 1; #10; valid_in = 0; #10;
         

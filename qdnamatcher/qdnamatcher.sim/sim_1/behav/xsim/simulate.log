@@ -9,39 +9,39 @@ Time resolution is 1 ps
 ===============================================================
   MODE 0: MEDICAL DIAGNOSTICS - FULL DATABASE SCAN
 ===============================================================
-Input DNA Sequence:  CTAGCTGC
-Encoded Binary:      0111001001111001
-Quantum State:       0111100001110001
+Input DNA Sequence:  ATGCTGTC
+Encoded Binary:      0011100111101101
+Quantum State:       1011000111001101
 ---------------------------------------------------------------
 
 Scanning 20 Disease Markers...
 
 Rank                        Disease   Distance     Fidelity Match?
 -----------------------------------------------------------------------
-[ 0]         TP53 (Cancer suppressor)        8         1152     x No
-[ 1]            BRCA1 (Breast cancer)        5         1408     x No
-[ 2]            BRCA2 (Breast cancer)        6         1280     x No
-[ 3]                HBB (Sickle cell)        8          640     x No
-[ 4]           CFTR (Cystic fibrosis)        7          768     x No
-[ 5]               EGFR (Lung cancer)        1         1536    * YES
-[ 6]         KRAS (Colorectal cancer)        8          384     x No
-[ 7]           G6PD (G6PD deficiency)        6          768     x No
-[ 8]              APOE4 (Alzheimer's)        6         1152     x No
-[ 9]           MTHFR (Cardiovascular)        6         1024     x No
-[10]               F5 (Thrombophilia)        8          768     x No
-[11]                 F2 (Prothrombin)        0         1664    * YES
-[12]               TNF (Inflammation)        8         1152     x No
-[13]               ACE (Hypertension)        4         1152     x No
-[14]              ESR1 (Osteoporosis)        5         1024     x No
-[15]              VHL (Kidney cancer)        6         1152     x No
-[16]             RET (Thyroid cancer)        7         1280     x No
-[17]            MLH1 (Lynch syndrome)        6          640     x No
-[18]             SARS-CoV2 (COVID-19)        6         1280     x No
-[19]            MYH7 (Cardiomyopathy)        5          896     x No
+[ 0]         TP53 (Cancer suppressor)        4         1280     x No
+[ 1]            BRCA1 (Breast cancer)        5         1024     x No
+[ 2]            BRCA2 (Breast cancer)        4         1152     x No
+[ 3]                HBB (Sickle cell)        7          768     x No
+[ 4]           CFTR (Cystic fibrosis)        6         1152     x No
+[ 5]               EGFR (Lung cancer)        7          896     x No
+[ 6]         KRAS (Colorectal cancer)        7          768     x No
+[ 7]           G6PD (G6PD deficiency)        5         1152     x No
+[ 8]              APOE4 (Alzheimer's)        7          512     x No
+[ 9]           MTHFR (Cardiovascular)        5          896     x No
+[10]               F5 (Thrombophilia)        5         1152     x No
+[11]                 F2 (Prothrombin)        6         1024     x No
+[12]               TNF (Inflammation)        5         1024     x No
+[13]               ACE (Hypertension)        7          768     x No
+[14]              ESR1 (Osteoporosis)        8          128     x No
+[15]              VHL (Kidney cancer)        3         1280     x No
+[16]             RET (Thyroid cancer)        6         1152     x No
+[17]            MLH1 (Lynch syndrome)        7         1280     x No
+[18]             SARS-CoV2 (COVID-19)        0         1664    * YES
+[19]            MYH7 (Cardiomyopathy)        6         1024     x No
 -----------------------------------------------------------------------
 
 >> BEST MATCH:
-   Disease:                          F2 (Prothrombin)
+   Disease:                      SARS-CoV2 (COVID-19)
    Hamming Distance: 0 bases different
    Quantum Fidelity: 1664 (max: 2048)
    Match Quality:        DETECTED *
