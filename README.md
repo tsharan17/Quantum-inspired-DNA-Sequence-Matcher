@@ -317,7 +317,23 @@ This is an academic/research project. For improvements or questions:
 
 ## 📄 License
 
-This project is provided for educational and research purposes.
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+**Why MIT License?**
+- ✅ **Permissive**: Allows commercial and non-commercial use
+- ✅ **Simple**: Easy to understand and comply with
+- ✅ **Popular**: Most widely used open-source license
+- ✅ **Flexible**: Allows modification and distribution
+- ✅ **GitHub-Friendly**: Automatically recognized by GitHub
+
+**What this means:**
+- You can use this code for any purpose (commercial or personal)
+- You can modify the code
+- You can distribute the code
+- You must include the original copyright notice
+- No warranty is provided
+
+For hardware-specific licensing considerations, see [License Information](#license-information) below.
 
 ## 👥 Authors
 
@@ -347,8 +363,28 @@ For questions or collaboration opportunities, please refer to the project docume
 - [Verilog Standards](https://standards.ieee.org/)
 - [FPGA Development](https://www.xilinx.com/)
 
+## 📜 License Information
+
+This project uses the **MIT License** for the Verilog code and documentation. The MIT License is ideal for:
+
+- **Verilog/HDL Code**: Permissive license that encourages adoption
+- **Educational Projects**: Allows use in academic and research settings
+- **Commercial Use**: Permits integration into commercial products
+- **Open Source**: Maintains open-source principles while being business-friendly
+
+### Alternative License Options
+
+If you need different licensing terms, consider:
+
+1. **Apache 2.0**: Similar to MIT but includes explicit patent grants
+2. **GPL v3**: Copyleft license (requires derivative works to be open source)
+3. **CERN OHL-P**: For physical hardware designs (if you create PCB/FPGA boards)
+
+For most use cases, **MIT License is recommended** as it provides the best balance of openness and flexibility.
+
 ---
 
 **Version**: 1.0  
-**Last Updated**: 2025
-**Status**: Production Ready
+**Last Updated**: 2025  
+**Status**: Production Ready  
+**License**: MIT License (see [LICENSE](LICENSE) file)

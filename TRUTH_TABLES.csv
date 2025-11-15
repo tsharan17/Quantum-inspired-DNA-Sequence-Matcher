@@ -1,0 +1,63 @@
+Module,Input/Description,Value,Output/Result,Notes
+DNA Encoder,ASCII 'A' (0x41),valid_in=1,Binary: 00,Superposition: 11 (T)
+DNA Encoder,ASCII 'C' (0x43),valid_in=1,Binary: 01,Superposition: 10 (G)
+DNA Encoder,ASCII 'G' (0x47),valid_in=1,Binary: 10,Superposition: 01 (C)
+DNA Encoder,ASCII 'T' (0x54),valid_in=1,Binary: 11,Superposition: 00 (A)
+DNA Encoder,Invalid ASCII,valid_in=1,Binary: 00 (default),Defaults to A
+DNA Encoder,Any input,rst=1,All outputs = 0,Reset active
+Base Encoding,A (Adenine),ASCII: 0x41,Binary: 00,2-bit encoding
+Base Encoding,C (Cytosine),ASCII: 0x43,Binary: 01,2-bit encoding
+Base Encoding,G (Guanine),ASCII: 0x47,Binary: 10,2-bit encoding
+Base Encoding,T (Thymine),ASCII: 0x54,Binary: 11,2-bit encoding
+Watson-Crick Complement,A (00),Original: 00,Complement: 11 (T),XOR with 11
+Watson-Crick Complement,C (01),Original: 01,Complement: 10 (G),XOR with 11
+Watson-Crick Complement,G (10),Original: 10,Complement: 01 (C),XOR with 11
+Watson-Crick Complement,T (11),Original: 11,Complement: 00 (A),XOR with 11
+Amplitude Calculator,A vs A,Both: 00,Overlap: +256,Perfect match
+Amplitude Calculator,A vs C,00 vs 01,Overlap: +128,1 bit different
+Amplitude Calculator,A vs G,00 vs 10,Overlap: +128,1 bit different
+Amplitude Calculator,A vs T,00 vs 11,Overlap: +0,2 bits different
+Amplitude Calculator,C vs C,Both: 01,Overlap: +256,Perfect match
+Amplitude Calculator,C vs A,01 vs 00,Overlap: +128,1 bit different
+Amplitude Calculator,C vs G,01 vs 10,Overlap: +0,2 bits different
+Amplitude Calculator,C vs T,01 vs 11,Overlap: +128,1 bit different
+Amplitude Calculator,G vs G,Both: 10,Overlap: +256,Perfect match
+Amplitude Calculator,G vs A,10 vs 00,Overlap: +128,1 bit different
+Amplitude Calculator,G vs C,10 vs 01,Overlap: +0,2 bits different
+Amplitude Calculator,G vs T,10 vs 11,Overlap: +128,1 bit different
+Amplitude Calculator,T vs T,Both: 11,Overlap: +256,Perfect match
+Amplitude Calculator,T vs A,11 vs 00,Overlap: +0,2 bits different
+Amplitude Calculator,T vs C,11 vs 01,Overlap: +128,1 bit different
+Amplitude Calculator,T vs G,11 vs 10,Overlap: +128,1 bit different
+Medical Database,Index 0,TP53,Binary: 0010100111010111,Sequence: AGGCTCCT
+Medical Database,Index 1,BRCA1,Binary: 001110100101010111,Sequence: ATGCCTCT
+Medical Database,Index 2,BRCA2,Binary: 00111011011010111,Sequence: ATGCGTCT
+Medical Database,Index 3,HBB,Binary: 11100111100100110,Sequence: TGACTGCA
+Medical Database,Index 4,CFTR,Binary: 00011101100001011,Sequence: ACTGCTGC
+Medical Database,Index 5,EGFR,Binary: 0111001001111000,Sequence: CTGACTGA
+Medical Database,Index 6,KRAS,Binary: 1000111100011110,Sequence: GATTCTGC
+Medical Database,Index 7,G6PD,Binary: 0011011010011100,Sequence: ATCTGCGA
+Medical Database,Index 8,APOE4,Binary: 0110101100110110,Sequence: CTGCGTCA
+Medical Database,Index 9,MTHFR,Binary: 0011010110110010,Sequence: ATCTCTGA
+Medical Database,Index 10,F5,Binary: 0001110110011100,Sequence: ACTGCTGA
+Medical Database,Index 11,F2,Binary: 0111001001111001,Sequence: CTGACTGC
+Medical Database,Index 12,TNF,Binary: 1100100111010011,Sequence: TGACTGCT
+Medical Database,Index 13,ACE,Binary: 1011011001110010,Sequence: GTCTGCTG
+Medical Database,Index 14,ESR1,Binary: 0100111000110110,Sequence: CATTCTCA
+Medical Database,Index 15,VHL,Binary: 00111011011011100,Sequence: ATGCGTGA
+Medical Database,Index 16,RET,Binary: 1101100011011000,Sequence: TCTGCTGA
+Medical Database,Index 17,MLH1,Binary: 101101111001011,Sequence: GTCTGTCG
+Medical Database,Index 18,SARS-CoV2,Binary: 0011100111101101,Sequence: ATGCGTGC
+Medical Database,Index 19,MYH7,Binary: 11000110110110101,Sequence: TGACTGCA
+Forensic Database,Index 0,SampleA,Binary: 0100101100100111,Sequence: CAGTACAT
+Forensic Database,Index 1,SampleB,Binary: 1001110010110001,Sequence: GCTCGATC
+Forensic Database,Index 2,SampleC,Binary: 1110000111000101,Sequence: TGCATACG
+Forensic Database,Index 3,SampleD,Binary: 0011100100111011,Sequence: ATGCATGC
+Detection Logic,Medical Mode,Distance ≤ 2 AND Fidelity ≥ 512,detected = 1,Allows 2 mutations
+Detection Logic,Forensic Mode,Distance = 0 AND Fidelity = 2048,detected = 1,Exact match required
+Test Case,Test 1,"CATGATCG" Medical,Mode: 00,Compares against 20 diseases
+Test Case,Test 2,"CAGTACAT" Forensic,Mode: 01,Compares against 4 samples
+Test Case,Test 3,"AAAAAAAA" Medical,Mode: 00,Unknown sequence test
+Test Case,Test 4,"TTTTTTTT" Forensic,Mode: 01,Unknown sequence test
+Test Case,Test 5,"AGGCTCCT" Medical,Mode: 00,Should match TP53 exactly
+

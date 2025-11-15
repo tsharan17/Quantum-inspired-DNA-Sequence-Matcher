@@ -29,7 +29,7 @@ module quantum_dna_encoder #(parameter L = 8)(
     reg [2*L-1:0] dna_bin_acc;
     reg [2*L-1:0] super_acc;
 
-    integer pos; // 0..L-1, where pos= L-1 is MSB pair
+    integer pos; 
 
     always @(*) begin
         dna_bin_next = dna_bin;
@@ -40,21 +40,20 @@ module quantum_dna_encoder #(parameter L = 8)(
             dna_bin_acc = {2*L{1'b0}};
             super_acc   = {2*L{1'b0}};
 
-            // Parse characters MSB-first and place at MSB-first 2-bit pairs
-            // pos = L-1-i ensures the first character goes to the MSB pair
+            
             for (i = 0; i < L; i = i + 1) begin
                 base_ascii = dna_in[8*(L-1-i) +: 8];
                 case (base_ascii)
                     8'h41: base_code = 2'b00; // 'A'
                     8'h43: base_code = 2'b01; // 'C'
-                    8'h47: base_code = 2'b10; // 'G'
-                    8'h54: base_code = 2'b11; // 'T'
-                    default: base_code = 2'b00; // default 'A'
+                    8'h47: base_code = 2'b10; 
+                    8'h54: base_code = 2'b11; 
+                    default: base_code = 2'b00; 
                 endcase
 
                 pos = L - 1 - i;
 
-                // Place encoded base at 2*pos
+                
                 dna_bin_acc = (dna_bin_acc & ~(2'b11 << (2*pos))) | (base_code << (2*pos));
 
                 // Watson-Crick complement (XOR 2'b11) at same position
@@ -409,7 +408,7 @@ module quantum_dna_tb;
         // ========================================
         // TEST 1: MEDICAL SCAN
         // ========================================
-        dna_in = "CATGATCG";  // <- MODIFY THIS
+        dna_in = "CATGATAT";  // <- MODIFY THIS
         mode = 2'b00;
         valid_in = 1; #10; valid_in = 0; #10;
 

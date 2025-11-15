@@ -9,9 +9,9 @@ Time resolution is 1 ps
 ===============================================================
   MODE 0: MEDICAL DIAGNOSTICS - FULL DATABASE SCAN
 ===============================================================
-Input DNA Sequence:  CATGATCG
-Encoded Binary:      0100111000110110
-Quantum State:       1011000111001001
+Input DNA Sequence:  CATGATAT
+Encoded Binary:      0100111000110011
+Quantum State:       1011000111001100
 ---------------------------------------------------------------
 
 Scanning 20 Disease Markers...
@@ -21,31 +21,31 @@ Rank                        Disease   Distance     Fidelity Match?
 [ 0]         TP53 (Cancer suppressor)        7          896     x No
 [ 1]            BRCA1 (Breast cancer)        6         1152     x No
 [ 2]            BRCA2 (Breast cancer)        7         1024     x No
-[ 3]                HBB (Sickle cell)        5         1408     x No
-[ 4]           CFTR (Cystic fibrosis)        7          768     x No
+[ 3]                HBB (Sickle cell)        7         1152     x No
+[ 4]           CFTR (Cystic fibrosis)        6         1024     x No
 [ 5]               EGFR (Lung cancer)        5         1024     x No
-[ 6]         KRAS (Colorectal cancer)        4         1408     x No
-[ 7]           G6PD (G6PD deficiency)        7         1024     x No
-[ 8]              APOE4 (Alzheimer's)        3         1664     x No
+[ 6]         KRAS (Colorectal cancer)        5         1152     x No
+[ 7]           G6PD (G6PD deficiency)        7          768     x No
+[ 8]              APOE4 (Alzheimer's)        5         1408     x No
 [ 9]           MTHFR (Cardiovascular)        6         1024     x No
-[10]               F5 (Thrombophilia)        7         1024     x No
-[11]                 F2 (Prothrombin)        5          896     x No
-[12]               TNF (Inflammation)        7          896     x No
+[10]               F5 (Thrombophilia)        7          768     x No
+[11]                 F2 (Prothrombin)        5         1152     x No
+[12]               TNF (Inflammation)        5         1152     x No
 [13]               ACE (Hypertension)        5         1152     x No
-[14]              ESR1 (Osteoporosis)        0         2048    * YES
-[15]              VHL (Kidney cancer)        8          896     x No
+[14]              ESR1 (Osteoporosis)        2         1792    * YES
+[15]              VHL (Kidney cancer)        8          640     x No
 [16]             RET (Thyroid cancer)        8          768     x No
-[17]            MLH1 (Lynch syndrome)        8          640     x No
+[17]            MLH1 (Lynch syndrome)        7          896     x No
 [18]             SARS-CoV2 (COVID-19)        8          512     x No
-[19]            MYH7 (Cardiomyopathy)        6          896     x No
+[19]            MYH7 (Cardiomyopathy)        6         1152     x No
 -----------------------------------------------------------------------
 
 >> BEST MATCH:
    Disease:                       ESR1 (Osteoporosis)
-   Hamming Distance: 0 bases different
-   Quantum Fidelity: 2048 (max: 2048)
+   Hamming Distance: 2 bases different
+   Quantum Fidelity: 1792 (max: 2048)
    Match Quality:        DETECTED *
-   Confidence:       100%
+   Confidence:       87%
 ===============================================================
 
 
@@ -88,18 +88,4 @@ Status: NOT DETECTED
 
 Test 4: Unknown Forensic Sequence
 Input: TTTTTTTT
-Best Match:                Forensic Sample D (Distance: 5, Fidelity: 768)
-Status:    NO MATCH
-
-Test 5: Testing Exact Match (TP53)
-Input: AGGCTCCT
-Encoded: 0010100111010111
-TP53 DB: 0010100111010111
-Best Match:         TP53 (Cancer suppressor) (Distance: 0, Fidelity: 2048)
-Status:     DETECTED *
-
-
-* All Scans Complete!
-===============================================================
-
-$finish called at time : 170 ns : File "C:/Users/ShwethaSharan T/Desktop/MY PROJECTS/Quantum-based-DNA-Sequence-Matcher/qdnamatcher/qdnamatcher.srcs/sources_1/new/pll_comparator.v" Line 533
+Be
