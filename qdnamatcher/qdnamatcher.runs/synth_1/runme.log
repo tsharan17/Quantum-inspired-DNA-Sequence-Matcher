@@ -1,0 +1,4 @@
+
+*** Running vivado
+    with args -log quantum_dna_tb.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source quantum_dna_tb.tcl
+

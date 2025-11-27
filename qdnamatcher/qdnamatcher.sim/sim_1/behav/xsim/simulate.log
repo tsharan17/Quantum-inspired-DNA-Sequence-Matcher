@@ -88,4 +88,18 @@ Status: NOT DETECTED
 
 Test 4: Unknown Forensic Sequence
 Input: TTTTTTTT
-Be
+Best Match:                Forensic Sample D (Distance: 5, Fidelity: 768)
+Status:    NO MATCH
+
+Test 5: Testing Exact Match (TP53)
+Input: AGGCTCCT
+Encoded: 0010100111010111
+TP53 DB: 0010100111010111
+Best Match:         TP53 (Cancer suppressor) (Distance: 0, Fidelity: 2048)
+Status:     DETECTED *
+
+
+* All Scans Complete!
+===============================================================
+
+$finish called at time : 170 ns : File "C:/Users/ShwethaSharan T/Desktop/MY PROJECTS/Quantum-based-DNA-Sequence-Matcher/qdnamatcher/qdnamatcher.srcs/sources_1/new/pll_comparator.v" Line 532
