@@ -163,7 +163,7 @@ module quantum_dna_analyzer #(
         quantum_medical_db[3]  = 16'b11_10_01_11_00_10_01_10; // HBB
         quantum_medical_db[4]  = 16'b00_01_11_01_10_00_10_11; // CFTR
         quantum_medical_db[5]  = 16'b01_11_00_10_01_11_10_00; // EGFR
-        quantum_medical_db[6]  = 16'b10_00_11_11_00_01_11_10; // KRAS
+        quantum_medical_db[6]  = 16'b10_00_11_11_00_01_11_10; // KRAS GATTACTG
         quantum_medical_db[7]  = 16'b00_11_01_10_10_01_11_00; // G6PD
         quantum_medical_db[8]  = 16'b01_10_10_11_00_11_01_10; // APOE4
         quantum_medical_db[9]  = 16'b00_11_01_01_10_11_00_10; // MTHFR
@@ -408,7 +408,7 @@ module quantum_dna_tb;
         // ========================================
         // TEST 1: MEDICAL SCAN
         // ========================================
-        dna_in = "CATGATAT";  // <- MODIFY THIS
+        dna_in = "CATGATAT";  // <- MODIFY THIS INPUT DNA SEQUENCE GATTACTG INPUT INPUT YOUR DNA
         mode = 2'b00;
         valid_in = 1; #10; valid_in = 0; #10;
 
