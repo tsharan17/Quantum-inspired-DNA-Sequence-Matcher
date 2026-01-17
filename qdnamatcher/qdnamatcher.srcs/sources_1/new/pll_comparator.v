@@ -182,7 +182,7 @@ module quantum_dna_analyzer #(
     initial begin
         quantum_forensic_db[0] = 16'b01_00_10_11_00_10_01_11; // SampleA
         quantum_forensic_db[1] = 16'b10_01_11_00_10_11_00_01; // SampleB
-        quantum_forensic_db[2] = 16'b11_10_00_01_11_00_10_01; // SampleC
+        quantum_forensic_db[2] = 16'b01_00_10_11_00_01_00_11; // SampleC
         quantum_forensic_db[3] = 16'b00_11_10_01_00_11_10_11; // SampleD
     end
 

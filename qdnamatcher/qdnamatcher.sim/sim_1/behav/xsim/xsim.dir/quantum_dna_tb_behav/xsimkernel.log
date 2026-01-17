@@ -1,7 +1,7 @@
-Running: xsim.dir/quantum_dna_tb_behav/xsimk.exe -simmode gui -wdb quantum_dna_tb_behav.wdb -simrunnum 0 -socket 52975
+Running: xsim.dir/quantum_dna_tb_behav/xsimk.exe -simmode gui -wdb quantum_dna_tb_behav.wdb -simrunnum 0 -socket 64028
 Design successfully loaded
-Design Loading Memory Usage: 7844 KB (Peak: 7844 KB)
-Design Loading CPU Usage: 0 ms
+Design Loading Memory Usage: 7880 KB (Peak: 7880 KB)
+Design Loading CPU Usage: 31 ms
 Simulation completed
-Simulation Memory Usage: 8676 KB (Peak: 8676 KB)
-Simulation CPU Usage: 30 ms
+Simulation Memory Usage: 8800 KB (Peak: 8800 KB)
+Simulation CPU Usage: 46 ms
