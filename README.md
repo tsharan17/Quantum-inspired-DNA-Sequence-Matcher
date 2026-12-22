@@ -9,6 +9,8 @@
 **A DNA sequence matcher written in Verilog-2001 for medical screening and forensic identification.**<br>
 An 8-base query is encoded, then compared with every entry in the database at the same time.
 
+📄 **Published in IEEE Xplore**, presented at IEEE GSEACT 2026
+
 ![language: Verilog-2001](https://img.shields.io/badge/language-Verilog--2001-5c6bc0)
 ![simulated: Vivado 2019.1 and Icarus 12](https://img.shields.io/badge/simulated-Vivado%202019.1%20and%20Icarus%2012-2ea44f)
 ![target: Artix-7 xc7a35t](https://img.shields.io/badge/target-Artix--7%20xc7a35t-e01f27)
