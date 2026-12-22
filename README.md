@@ -1,390 +1,194 @@
-# Quantum-Based DNA Sequence Matcher
+<div align="center">
 
-A high-performance, hardware-accelerated DNA sequence matching system implemented in Verilog-2001. This project uses quantum-inspired computational principles for rapid and accurate genetic analysis in both medical diagnostics and forensic identification applications.
+<img src="docs/images/banner.svg" alt="Quantum-Inspired DNA Sequence Matcher" width="100%">
 
-## 🚀 Features
+# Quantum-Inspired DNA Sequence Matcher
 
-- **Hardware Acceleration**: 100,000-10,000,000x faster than software solutions
-- **Dual-Mode Operation**: Medical diagnostics and forensic identification
-- **Quantum-Inspired**: Superposition state representation for enhanced accuracy
-- **Parallel Processing**: 20 simultaneous DNA sequence comparisons
-- **Mutation-Tolerant**: Allows up to 2 base pair differences in medical mode
-- **Real-Time Processing**: <50 nanoseconds latency
-- **Energy Efficient**: 20-500x more efficient than software solutions
+## ***"Twenty genetic markers, compared in parallel hardware"***
 
-## 📋 Table of Contents
+**A DNA sequence matcher written in Verilog-2001 for medical screening and forensic identification.**<br>
+An 8-base query is encoded, then compared with every entry in the database at the same time.
 
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Modules](#modules)
-- [Performance](#performance)
-- [Documentation](#documentation)
-- [References](#references)
+![language: Verilog-2001](https://img.shields.io/badge/language-Verilog--2001-5c6bc0)
+![simulated: Vivado 2019.1 and Icarus 12](https://img.shields.io/badge/simulated-Vivado%202019.1%20and%20Icarus%2012-2ea44f)
+![target: Artix-7 xc7a35t](https://img.shields.io/badge/target-Artix--7%20xc7a35t-e01f27)
+![published: IEEE GSEACT 2026](https://img.shields.io/badge/published-IEEE%20GSEACT%202026-00629b?logo=ieee&logoColor=white)
+![license: proprietary](https://img.shields.io/badge/license-proprietary-lightgrey)
 
-## 🔬 Overview
+**[See it](#see-it)** · **[How it works](#how-it-works)** · **[Run it yourself](#run-it-yourself)** · **[Results](#results-from-the-tools)**
 
-This project implements a complete DNA sequence matching system with three main modules:
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>🧬 Encode</h3><sub>A, C, G and T become 2 bits each</sub></td>
+    <td align="center" width="25%"><h3>⚡ Compare</h3><sub>20 medical markers at once, in combinational logic</sub></td>
+    <td align="center" width="25%"><h3>🩺 Medical</h3><sub>Allows up to 2 differing bases</sub></td>
+    <td align="center" width="25%"><h3>🔎 Forensic</h3><sub>Accepts only an exact match</sub></td>
+  </tr>
+</table>
 
-1. **Quantum DNA Encoder**: Converts ASCII DNA sequences (A, C, G, T) into binary representations and generates Watson-Crick complement superposition states
-2. **Quantum Amplitude Calculator**: Computes weighted fidelity scores between DNA sequences
-3. **Quantum DNA Analyzer**: Performs parallel database searches with mode-specific matching criteria
+> **What makes it different:** software walks through a database one entry at a time. Here every comparison is its own
+> piece of hardware, so adding entries uses more area, not more steps.
 
-### Applications
-
-- **Medical Diagnostics**: Screen patients against 20 disease-associated genetic markers
-- **Forensic Identification**: Match crime scene DNA against suspect samples with >99.99% confidence
-
-## 🏗️ Architecture
-
-```
-Input DNA (ASCII) → Encoder → Binary + Superposition → Analyzer → Match Results
-                                                              ↓
-                                                      Database (20 markers)
-```
-
-### System Flow
-
-1. DNA sequence input (ASCII format: "ACGT...")
-2. Encoding to binary (2 bits per base: A=00, C=01, G=10, T=11)
-3. Superposition state generation (Watson-Crick complement)
-4. Parallel comparison against database
-5. Best match selection with distance and fidelity metrics
-6. Detection signal output
-
-## 💻 Installation
-
-### Prerequisites
-
-- Verilog simulator (ModelSim, QuestaSim, Vivado, or Icarus Verilog)
-- Verilog-2001 compatible synthesis tools (optional, for FPGA deployment)
-
-### Getting Started
-
-1. Clone or download this repository
-2. Open the Verilog file `code final.txt` in your simulator
-3. Run the testbench `quantum_dna_tb` to see the system in action
-
-### Simulation Example (Icarus Verilog)
-
-```bash
-# Compile
-iverilog -o dna_matcher code\ final.txt
-
-# Run simulation
-vvp dna_matcher
-```
-
-## 📖 Usage
-
-### Basic Usage
-
-The system operates in two modes:
-
-#### Medical Mode (Mode = 2'b00)
-- Allows up to 2 base pair differences
-- Requires ≥25% fidelity (512/2048)
-- Suitable for disease marker detection
-
-#### Forensic Mode (Mode = 2'b01)
-- Requires exact match (0 differences)
-- Requires 100% fidelity
-- Suitable for legal/forensic applications
-
-### Example: Medical Diagnostics
-
-```verilog
-// Input DNA sequence
-dna_in = "CATGATCG";  // 8-base sequence
-mode = 2'b00;         // Medical mode
-valid_in = 1;         // Enable processing
-
-// System automatically:
-// 1. Encodes to binary
-// 2. Generates superposition state
-// 3. Compares against 20 disease markers
-// 4. Outputs best match with distance and fidelity
-```
-
-### Example: Forensic Identification
-
-```verilog
-// Input DNA sequence
-dna_in = "CAGTACAT";  // 8-base sequence
-mode = 2'b01;         // Forensic mode
-valid_in = 1;         // Enable processing
-
-// System automatically:
-// 1. Encodes to binary
-// 2. Compares against 4 forensic samples
-// 3. Outputs exact match if found
-```
-
-## 🔧 Modules
-
-### 1. quantum_dna_encoder
-
-**Purpose**: Converts ASCII DNA sequences to binary and generates superposition states
-
-**Parameters**:
-- `L`: Sequence length (default: 8)
-
-**Inputs**:
-- `clk`: Clock signal
-- `rst`: Reset signal
-- `valid_in`: Input valid flag
-- `dna_in[8*L-1:0]`: ASCII-encoded DNA sequence
-
-**Outputs**:
-- `valid_out`: Output valid flag
-- `dna_bin[2*L-1:0]`: Binary-encoded DNA (2 bits per base)
-- `superposition_state[2*L-1:0]`: Watson-Crick complement
-
-**Encoding**:
-- A → 00
-- C → 01
-- G → 10
-- T → 11
-
-### 2. quantum_amplitude_calc
-
-**Purpose**: Calculates weighted fidelity between two DNA sequences
-
-**Parameters**:
-- `L`: Sequence length (default: 8)
-
-**Inputs**:
-- `state1[2*L-1:0]`: First DNA sequence (binary)
-- `state2[2*L-1:0]`: Second DNA sequence (binary)
-
-**Outputs**:
-- `amplitude[15:0]`: Fidelity score (0-2048)
-
-**Scoring**:
-- Perfect match: +256 points
-- Partial match (1 bit different): +128 points
-- No match (2 bits different): +0 points
-
-### 3. quantum_dna_analyzer
-
-**Purpose**: Performs parallel database search and best match selection
-
-**Parameters**:
-- `L`: Sequence length (default: 8)
-- `P_MED`: Number of medical markers (default: 20)
-- `P_FOR`: Number of forensic samples (default: 4)
-
-**Inputs**:
-- `query[2*L-1:0]`: Query DNA sequence (binary)
-- `query_superposition[2*L-1:0]`: Query superposition state
-- `mode[1:0]`: Operation mode (00=Medical, 01=Forensic)
-
-**Outputs**:
-- `distances[P_MED*8-1:0]`: Hamming distances for all markers
-- `fidelities[P_MED*16-1:0]`: Fidelity scores for all markers
-- `best_distance[7:0]`: Best match distance
-- `best_fidelity[15:0]`: Best match fidelity
-- `best_index[4:0]`: Index of best match
-- `detected`: Detection flag
-
-**Database**:
-- 20 medical markers: TP53, BRCA1, BRCA2, HBB, CFTR, EGFR, KRAS, G6PD, APOE4, MTHFR, F5, F2, TNF, ACE, ESR1, VHL, RET, MLH1, SARS-CoV2, MYH7
-- 4 forensic samples: SampleA, SampleB, SampleC, SampleD
-
-## ⚡ Performance
-
-### Speed Metrics
-
-| Metric | Value |
-|--------|-------|
-| Processing Time | ~10 nanoseconds |
-| Throughput | 100 million sequences/second |
-| Latency | <50 nanoseconds |
-| Parallel Comparisons | 20 simultaneous |
-
-### Accuracy Metrics
-
-| Mode | Accuracy | Confidence |
-|------|----------|------------|
-| Medical | 95-98% | ≥25% fidelity, ≤2 mutations |
-| Forensic | >99.99% | 100% match required |
-
-### Energy Efficiency
-
-| Comparison | Improvement |
-|-----------|-------------|
-| vs. Software | 20-500x more efficient |
-| vs. GPU | 10-200x more efficient |
-| vs. Other Hardware | 2-20x more efficient |
-
-## 📚 Documentation
-
-### Detailed Documentation
-
-- **[Innovation and Advantages](INNOVATION_AND_ADVANTAGES.md)**: Comprehensive analysis of innovations and performance comparisons
-- **[Abstract](ABSTRACT.md)**: Project overview and key features
-- **[Code Explanation](CODE_EXPLANATION.md)**: Line-by-line explanation for beginners
-
-### Key Documents
-
-1. **INNOVATION_AND_ADVANTAGES.md**: 
-   - 15 innovative features with code evidence
-   - Statistical performance comparisons
-   - Real-world case studies
-   - Comparison to existing projects
-
-2. **ABSTRACT.md**: 
-   - Easy-to-understand project overview
-   - Key features and applications
-   - Technical details simplified
-
-3. **CODE_EXPLANATION.md**: 
-   - Beginner-friendly code walkthrough
-   - Line-by-line explanations
-   - Verilog concepts explained
-   - Examples and diagrams
-
-## 🧪 Testing
-
-The project includes a comprehensive testbench (`quantum_dna_tb`) that tests:
-
-1. Medical mode with disease marker matching
-2. Forensic mode with exact match detection
-3. Unknown sequence handling
-4. Exact match validation
-5. Multiple test scenarios
-
-### Running Tests
-
-```verilog
-// Testbench automatically runs:
-// - Medical diagnostics scan
-// - Forensic identification scan
-// - Additional test cases
-// - Performance validation
-```
-
-## 🎯 Use Cases
-
-### Medical Diagnostics
-
-- **Genetic Screening**: Screen patients for disease markers
-- **Early Detection**: Identify genetic predispositions
-- **Personalized Medicine**: Guide treatment decisions
-- **Population Health**: Large-scale genetic screening
-
-### Forensic Identification
-
-- **Crime Scene Analysis**: Match DNA evidence
-- **Suspect Identification**: Compare against database
-- **Legal Evidence**: High-confidence DNA matching
-- **Cold Cases**: Re-analyze historical evidence
-
-## 🔬 Technical Specifications
-
-### Hardware Requirements
-
-- **FPGA**: Compatible with Xilinx, Intel/Altera FPGAs
-- **ASIC**: Synthesis-ready for custom chips
-- **Clock Frequency**: 100 MHz (typical)
-- **Resource Usage**: Optimized for minimal area
-
-### Software Requirements
-
-- **Simulator**: Verilog-2001 compatible
-- **Synthesis**: Standard EDA tools
-- **No External Dependencies**: Self-contained design
-
-## 📊 Comparison to Other Systems
-
-| System | Speed | Accuracy | Energy | This Project Wins |
-|--------|-------|----------|--------|------------------|
-| BLAST | 1-5 ms | 88-92% | High | ✅ 100,000x faster |
-| Smith-Waterman | 5-20 ms | 92-95% | High | ✅ 500,000x faster |
-| GenASM | 100-500 ns | 85-90% | Medium | ✅ 2-50x faster |
-| GPU Solutions | 50-200 μs | 90-93% | Medium | ✅ 1,000x faster |
-
-See [INNOVATION_AND_ADVANTAGES.md](INNOVATION_AND_ADVANTAGES.md) for detailed comparisons.
-
-## 🤝 Contributing
-
-This is an academic/research project. For improvements or questions:
-
-1. Review the code documentation
-2. Check existing issues
-3. Submit improvements with explanations
-
-## 📄 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
-**Why MIT License?**
-- ✅ **Permissive**: Allows commercial and non-commercial use
-- ✅ **Simple**: Easy to understand and comply with
-- ✅ **Popular**: Most widely used open-source license
-- ✅ **Flexible**: Allows modification and distribution
-- ✅ **GitHub-Friendly**: Automatically recognized by GitHub
-
-**What this means:**
-- You can use this code for any purpose (commercial or personal)
-- You can modify the code
-- You can distribute the code
-- You must include the original copyright notice
-- No warranty is provided
-
-For hardware-specific licensing considerations, see [License Information](#license-information) below.
-
-## 👥 Authors
-
-Quantum-Based DNA Sequence Matcher Development Team
-
-## 🙏 Acknowledgments
-
-- NCBI BLAST team for algorithm inspiration
-- Hardware acceleration research community
-- Verilog standards committee (IEEE 1364-2001)
-
-## 📞 Contact
-
-For questions or collaboration opportunities, please refer to the project documentation.
-
-## 📈 Future Enhancements
-
-- [ ] Support for longer sequences (variable length)
-- [ ] Additional disease markers
-- [ ] Real-time visualization
-- [ ] FPGA deployment guide
-- [ ] Performance optimization
-
-## 🔗 Related Resources
-
-- [NCBI BLAST](https://blast.ncbi.nlm.nih.gov/)
-- [Verilog Standards](https://standards.ieee.org/)
-- [FPGA Development](https://www.xilinx.com/)
-
-## 📜 License Information
-
-This project uses the **MIT License** for the Verilog code and documentation. The MIT License is ideal for:
-
-- **Verilog/HDL Code**: Permissive license that encourages adoption
-- **Educational Projects**: Allows use in academic and research settings
-- **Commercial Use**: Permits integration into commercial products
-- **Open Source**: Maintains open-source principles while being business-friendly
-
-### Alternative License Options
-
-If you need different licensing terms, consider:
-
-1. **Apache 2.0**: Similar to MIT but includes explicit patent grants
-2. **GPL v3**: Copyleft license (requires derivative works to be open source)
-3. **CERN OHL-P**: For physical hardware designs (if you create PCB/FPGA boards)
-
-For most use cases, **MIT License is recommended** as it provides the best balance of openness and flexibility.
+</div>
 
 ---
 
-**Version**: 1.0  
-**Last Updated**: 2025  
-**Status**: Production Ready  
-**License**: MIT License (see [LICENSE](LICENSE) file)
+## Contents
+
+[Publication](#publication) · [The problem](#the-problem) · [See it](#see-it) · [How it works](#how-it-works) · [Run it yourself](#run-it-yourself) · [Results from the tools](#results-from-the-tools) · [What is and is not verified](#what-is-and-is-not-verified) · [Documentation](#documentation) · [Repository map](#repository-map) · [What is next](#what-is-next) · [Tech stack](#tech-stack) · [Licence](#licence)
+
+## Publication
+
+📄 **Quantum-Inspired DNA Sequence Matcher for Real-Time Medical and Forensic Analysis**, presented at **IEEE GSEACT 2026** and
+published in IEEE Xplore.
+
+## The problem
+
+> [!IMPORTANT]
+> Matching DNA is a search problem, and software searches step by step. Portable medical and forensic devices need an answer with
+> little delay and little power.
+
+**This design moves the search into logic gates**, and gives each use its own rule: tolerant of small mutations in medicine,
+strict in forensics.
+
+## See it
+
+Output of the included testbench:
+
+```text
+Input DNA Sequence:  CATGATAT          mode: medical
+[14]              ESR1 (Osteoporosis)        2         1792    * YES
+>> BEST MATCH: ESR1 · 2 bases different · fidelity 1792 of 2048 · DETECTED
+
+Input DNA Sequence:  CAGTACAT          mode: forensic
+[ 2]                Forensic Sample C        0         2048    * EXACT
+```
+
+| Test | Input | Result |
+|---|---|---|
+| Medical scan | `CATGATAT` | ESR1, distance 2, detected |
+| Forensic scan | `CAGTACAT` | Sample C, exact match |
+| Unknown, medical | `AAAAAAAA` | Best is CFTR at distance 6, **not detected** |
+| Unknown, forensic | `TTTTTTTT` | Best is Sample D at distance 5, **no match** |
+| Exact marker | `AGGCTCCT` | TP53, distance 0, detected |
+
+## How it works
+
+```mermaid
+flowchart LR
+    Q([8 bases<br/>ASCII]) --> E[Encoder<br/>1 clock edge]
+    E -->|16-bit query| A[Analyzer<br/>combinational]
+    DB[(20 medical markers<br/>4 forensic samples)] --> A
+    M([Mode]) --> A
+    A --> R([Best index · distance ·<br/>fidelity · detected])
+```
+
+| Module | What it does |
+|---|---|
+| `quantum_dna_encoder` | Turns ASCII into 2 bits per base (A=00, C=01, G=10, T=11) and forms the Watson-Crick complement by inverting them |
+| `quantum_amplitude_calc` | Scores two sequences: +256 for an equal base, +128 when one bit differs, +0 when both differ. The maximum is 2048 |
+| `quantum_dna_analyzer` | Counts differing bases, scores fidelity, and picks the closest entry |
+
+### The two modes
+
+| | 🩺 Medical (`2'b00`) | 🔎 Forensic (`2'b01`) |
+|---|---|---|
+| **Database** | 20 markers | 4 samples |
+| **Allowed differences** | Up to 2 bases | None |
+| **Fidelity needed** | At least 512 of 2048 (25%) | 2048 of 2048 |
+| **Tie-break** | Higher fidelity wins | First closest entry |
+
+> [!NOTE]
+> **"Quantum-inspired" describes the ideas, not the hardware.** The complement plays the part of a paired state and the weighted score
+> that of an overlap. Everything runs on ordinary digital logic. In the current analyzer the complement is an input but does not affect the decision.
+
+<details>
+<summary><b>The marker database</b></summary>
+
+**Medical (20):** TP53, BRCA1, BRCA2, HBB, CFTR, EGFR, KRAS, G6PD, APOE4, MTHFR, F5, F2, TNF, ACE, ESR1, VHL, RET, MLH1, SARS-CoV2, MYH7.
+
+**Forensic (4):** SampleA, SampleB, SampleC, SampleD.
+
+Each entry is a short 8-base demonstration pattern. Eight bases cannot identify a gene, disease or person in practice.
+
+</details>
+
+<details>
+<summary><b>Ports and parameters</b></summary>
+
+**Encoder** (`L = 8`): in `clk`, `rst`, `valid_in`, `dna_in[8*L-1:0]`; out `valid_out`, `dna_bin[2*L-1:0]`, `superposition_state[2*L-1:0]`.
+
+**Amplitude calculator** (`L = 8`): in `state1`, `state2` (`[2*L-1:0]`); out `amplitude[15:0]`.
+
+**Analyzer** (`L = 8`, `P_MED = 20`, `P_FOR = 4`): in `query`, `query_superposition` (`[2*L-1:0]`), `mode[1:0]`; out `distances[P_MED*8-1:0]`,
+`fidelities[P_MED*16-1:0]`, `best_distance[7:0]`, `best_fidelity[15:0]`, `best_index[4:0]`, `detected`.
+
+</details>
+
+## Run it yourself
+
+**Icarus Verilog**
+
+```bash
+iverilog -g2005 -o dna_matcher Source_Code.txt
+vvp dna_matcher
+```
+
+**Vivado:** open `qdnamatcher/qdnamatcher.xpr` (made with 2019.1) and run the behavioural simulation. The testbench is `quantum_dna_tb`.
+
+To try your own sequence, change `dna_in` in the testbench. Use exactly 8 capital letters; anything other than A, C, G or T is read as A.
+
+## Results from the tools
+
+| Measure | Value | Source |
+|---|---|---|
+| Analyzer LUTs | **1,027 of 20,800 (4.94%)** | Vivado synthesis report, 16 Jan 2026 |
+| Registers, block RAM | 0 | Same report; the analyzer is purely combinational |
+| Comparisons in parallel | 20 | The design |
+| Simulation clock | 100 MHz (10 ns) | Testbench |
+| Whole testbench | Ends at 170 ns | Vivado and Icarus logs |
+
+## What is and is not verified
+
+| Piece | Status |
+|---|---|
+| Function | Testbench passes in Vivado 2019.1, and again in Icarus Verilog 12 on 22 Dec 2026 |
+| Synthesis | Completes for `xc7a35ticsg324-1L` |
+| Place and route | **Failed in the stored run.** The analyzer alone brings out 528 pins and has no pin constraints. It needs a wrapper, for example a serial interface |
+| Speed on a chip | **Not established.** There is no timing report. Behavioural simulation does not include gate delay |
+| Speed, energy and accuracy against BLAST, GPUs and others | Estimates discussed in [INNOVATION_AND_ADVANTAGES.md](INNOVATION_AND_ADVANTAGES.md), **not measurements** from this repository |
+| Clinical or legal use | Not validated. For research and teaching only |
+
+## Documentation
+
+| Document | What is in it |
+|---|---|
+| [ABSTRACT.md](ABSTRACT.md) | Short overview |
+| [CODE_EXPLANATION.md](CODE_EXPLANATION.md) | Beginner-friendly walk through the code |
+| [INNOVATION_AND_ADVANTAGES.md](INNOVATION_AND_ADVANTAGES.md) | Design ideas and estimated comparisons |
+| [TRUTH_TABLES.md](TRUTH_TABLES.md) · [CSV](TRUTH_TABLES.csv) · [quick reference](QUICK_REFERENCE_TRUTH_TABLE.md) | Truth tables |
+
+## Repository map
+
+| Path | What is in it |
+|---|---|
+| `Source_Code.txt` | All modules and the testbench in one file |
+| `qdnamatcher/qdnamatcher.srcs/sources_1/new/pll_comparator.v` | The same modules inside the Vivado project |
+| `qdnamatcher/qdnamatcher.srcs/sources_1/new/hamming_distance.v` | Separate bit-level distance module |
+| `qdnamatcher/qdnamatcher.runs/`, `qdnamatcher.sim/` | Stored synthesis, implementation and simulation output |
+
+## What is next
+
+- [ ] Wrapper with few pins, then place, route and timing
+- [ ] Longer and variable-length sequences
+- [ ] More markers
+- [ ] FPGA deployment guide and live display
+
+## Tech stack
+
+Verilog-2001 · Vivado 2019.1 · Icarus Verilog · Xilinx Artix-7
+
+## Licence
+
+**Proprietary, all rights reserved.** You may view the code, and fork it only to send contributions back. You may not copy, reuse or
+redistribute it elsewhere. See [LICENSE](LICENSE). (An earlier version of this page said MIT; the LICENSE file is what applies.)
